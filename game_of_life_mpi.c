@@ -1,7 +1,5 @@
 /*
  * File: game_of_life_mpi.c
- * Course: CSC 630/730 – Advanced Parallel Computing
- * Assignment: MPI Parallelization of Conway’s Game of Life (64×64 grid)
  *
  * Purpose:
  *     Implements a fully parallel MPI version of Conway’s Game of Life using
@@ -13,7 +11,7 @@
  *         (3) Performs halo exchange each generation using MPI_Sendrecv
  *         (4) Computes new cell states locally using neighbor-count logic
  *         (5) Reconstructs full grid via MPI_Gather for printing/output
- *         (6) Checks global convergence using MPI_Allreduce
+ *         (6) Checks convergence on rank 0 and shares it with MPI_Bcast
  *         (7) Writes all generations to output_parallel.txt (rank 0 only)
  *
  * Parallel Decomposition:
@@ -32,9 +30,8 @@
  * Collective Operations:
  *     - MPI_Scatter: distributes initial rows from rank 0 to all ranks.
  *     - MPI_Gather: reconstructs the next generation grid on rank 0.
- *     - MPI_Allreduce (MPI_LOR): determines if any process had a change
- *       between generations (global convergence / stopping condition).
- *     - MPI_Bcast: broadcasts stop_flag from rank 0 to all processes.
+ *     - MPI_Bcast: rank 0 compares the gathered grid with the previous
+ *       generation and broadcasts stop_flag to all ranks.
  *
  * Correctness:
  *     - The parallel version applies identical Game of Life rules as the serial code.
@@ -80,7 +77,6 @@
  *     - Memory layout uses contiguous 1D row-major arrays for MPI compatibility.
  *
  * Author: Tomas Nader
- * Student ID: W10172066
  * Date: November 24th 2025
  */
 

@@ -1,7 +1,5 @@
 /*
  * File: game_of_life_serial.c
- * Course: CSC 630/730 – Advanced Parallel Computing
- * Assignment: Serial Implementation of Conway’s Game of Life (64×64)
  *
  * Purpose:
  *     Provides the baseline (Ts) sequential implementation of Conway's Game of Life.
@@ -38,7 +36,6 @@
  *     No differences → parallel implementation is correct.
  *
  * Author: Tomas Nader
- * Student ID: W10172066
  * Date: November 24th 2025
  */
 
